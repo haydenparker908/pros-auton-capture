@@ -33,13 +33,26 @@ So one click ≈ build + upload to slot + log. You don’t need to run `pros mu`
 
 | Action | Shortcut | What it does |
 | --- | --- | --- |
-| Capture Match Auton | **Ctrl+Alt+A** / **Cmd+Alt+A** | Build, upload to match slot, capture log |
+| Capture Red Auton | **Ctrl+Alt+A** / **Cmd+Alt+A** | Build, upload the red auton to the match slot, capture log |
+| Capture Blue Auton | | Build, upload the blue auton to slot 3, capture log |
 | Capture Skills Auton | **Ctrl+Alt+S** / **Cmd+Alt+S** | Build, upload to skills slot, capture log |
 | Open Latest Log | | Opens `brain-logs/latest.txt` |
 | Delete all log files | **Ctrl+Alt+D** / **Cmd+Alt+D** | Clears logs and closes brain terminals |
 | Settings | | Slots, stop patterns, timeout, and more |
 
-Editor title buttons for match/skills also appear when a PROS project is open.
+Editor title buttons for red, blue, and skills also appear when a PROS project is open.
+
+## Controller USB light
+
+Quick Actions and the status bar show whether Windows sees the V5 on USB:
+
+| Light | Meaning |
+| --- | --- |
+| Controller connected | The controller cable is the device the computer sees. Uploads can use it. |
+| Brain connected | The brain is plugged in directly. The controller cable is not what the computer sees. |
+| Controller not connected | Reseat the USB cable until this turns on. |
+
+It rechecks every few seconds.
 
 ## Settings
 

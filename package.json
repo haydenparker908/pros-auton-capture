@@ -2,7 +2,7 @@
   "name": "pros-auton-capture",
   "displayName": "Hayden Robotics PROS Helper",
   "description": "Pinned Quick Actions to build/upload and capture PROS match or skills auton logs into brain-logs/latest.txt.",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "publisher": "HaydenRobotics",
   "license": "MIT",
   "icon": "icon.png",
@@ -50,7 +50,13 @@
     "commands": [
       {
         "command": "prosAutonCapture.captureMatch",
-        "title": "Capture Match Auton",
+        "title": "Capture Red Auton",
+        "icon": "$(play)",
+        "category": "Hayden Robotics PROS Helper"
+      },
+      {
+        "command": "prosAutonCapture.captureBlue",
+        "title": "Capture Blue Auton",
         "icon": "$(play)",
         "category": "Hayden Robotics PROS Helper"
       },
@@ -88,8 +94,13 @@
         },
         {
           "when": "prosAutonCapture.isProsProject",
-          "command": "prosAutonCapture.captureSkills",
+          "command": "prosAutonCapture.captureBlue",
           "group": "navigation@91"
+        },
+        {
+          "when": "prosAutonCapture.isProsProject",
+          "command": "prosAutonCapture.captureSkills",
+          "group": "navigation@92"
         }
       ],
       "view/title": [
@@ -134,6 +145,13 @@
           "minimum": 1,
           "maximum": 8,
           "description": "Slot used when Single Slot Mode is on."
+        },
+        "prosAutonCapture.blueSlot": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 8,
+          "description": "V5 slot for Capture Blue Auton. That upload runs blueAutonomous()."
         },
         "prosAutonCapture.matchSlot": {
           "type": "number",

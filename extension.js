@@ -26,6 +26,9 @@ function activate(context) {
     vscode.commands.registerCommand("prosAutonCapture.captureMatch", () =>
       runCapture(context, "match")
     ),
+    vscode.commands.registerCommand("prosAutonCapture.captureBlue", () =>
+      runCapture(context, "blue")
+    ),
     vscode.commands.registerCommand("prosAutonCapture.captureSkills", () =>
       runCapture(context, "skills")
     ),
@@ -196,15 +199,22 @@ class ActionsTreeProvider {
     const single = config.get("singleSlotMode", false);
     const shared = config.get("sharedSlot", 5);
     const matchSlot = single ? shared : config.get("matchSlot", 5);
+    const blueSlot = single ? shared : config.get("blueSlot", 3);
     const skillsSlot = single ? shared : config.get("skillsSlot", 6);
     const logDir = config.get("logDir", "brain-logs");
 
     return [
       new LinkItem(),
       new ActionItem(
-        "Capture Match Auton",
+        "Capture Red Auton",
         "prosAutonCapture.captureMatch",
         single ? `slot ${matchSlot} (shared)` : `slot ${matchSlot}`,
+        "play"
+      ),
+      new ActionItem(
+        "Capture Blue Auton",
+        "prosAutonCapture.captureBlue",
+        single ? `slot ${blueSlot} (shared)` : `slot ${blueSlot}`,
         "play"
       ),
       new ActionItem(
@@ -246,7 +256,7 @@ function refreshProsContext() {
 
 /**
  * @param {vscode.ExtensionContext} context
- * @param {"match"|"skills"} mode
+ * @param {"match"|"blue"|"skills"} mode
  */
 async function runCapture(context, mode) {
   const projectRoot = findProsProjectRoot();
@@ -266,13 +276,16 @@ async function runCapture(context, mode) {
   }
 
   const config = vscode.workspace.getConfiguration("prosAutonCapture");
+  const isBlue = mode === "blue";
   const isSkills = mode === "skills";
   const single = config.get("singleSlotMode", false);
   const slot = single
     ? config.get("sharedSlot", 5)
-    : isSkills
-      ? config.get("skillsSlot", 6)
-      : config.get("matchSlot", 5);
+    : isBlue
+      ? config.get("blueSlot", 3)
+      : isSkills
+        ? config.get("skillsSlot", 6)
+        : config.get("matchSlot", 5);
   const stopPattern = isSkills
     ? config.get("skillsStopPattern", "[skills] done")
     : config.get("matchStopPattern", "[auton] done");
@@ -280,11 +293,13 @@ async function runCapture(context, mode) {
   const benchButton = isSkills
     ? config.get("skillsBenchButton", "Y")
     : config.get("matchBenchButton", "X");
-  const benchLabel = isSkills ? "skills auton" : "match auton";
+  const benchLabel = isBlue ? "blue auton" : isSkills ? "skills auton" : "red auton";
   const logDir = config.get("logDir", "brain-logs");
-  const makeExtra = isSkills
-    ? config.get("skillsMakeExtra", "EXTRA_CXXFLAGS=-DAUTON_SKILLS")
-    : "";
+  const makeExtra = isBlue
+    ? "EXTRA_CXXFLAGS=-DAUTON_BLUE"
+    : isSkills
+      ? config.get("skillsMakeExtra", "EXTRA_CXXFLAGS=-DAUTON_SKILLS")
+      : "";
 
   const scriptPath = resolveCaptureScript(context, projectRoot);
   if (!scriptPath) {
